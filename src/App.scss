@@ -1,2 +1,156 @@
+@charset "UTF-8";
+/*!
+* Start Bootstrap - SB Admin v7.0.7 (https://startbootstrap.com/template/sb-admin)
+* Copyright 2013-2023 Start Bootstrap
+* Licensed under MIT (https://github.com/StartBootstrap/startbootstrap-sb-admin/blob/master/LICENSE)
+*/
+
 @import '~bootstrap/scss/bootstrap';
 
+html,
+body {
+    height: 100%;
+}
+
+#layoutSidenav {
+    display: flex;
+
+    #layoutSidenav_nav {
+        flex-basis: 280px;
+        flex-shrink: 0;
+        transition: transform 0.15s ease-in-out;
+        z-index: 1038;
+        transform: translateX(-280px);
+    }
+
+    #layoutSidenav_content {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-width: 0;
+        flex-grow: 1;
+        min-height: calc(100vh - 56px);
+        margin-left: -280px;
+
+        a {
+            color: $gray-700;
+        }
+    }
+
+    &.sb-sidenav-toggled {
+
+        #layoutSidenav_nav {
+            transform: translateX(0);
+        }
+
+        #layoutSidenav_content:before {
+            content: "";
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 1037;
+            opacity: 0.5;
+            transition: opacity 0.3s ease-in-out;
+        }
+    }
+}
+
+.sb-topnav {
+    padding-left: 0;
+    height: 60px;
+    z-index: 1039;
+    background-color: $gray-800;
+
+    .navbar-brand {
+        width: 280px;
+        height: 60px;
+        margin: 0;
+        background: $gray-900;
+    }
+
+    ul.navbar-nav {
+        a#navbarDropdown {
+            color: $gray-200;
+        }
+    }
+
+    svg.bi {
+        fill: $gray-200;
+    }
+
+    div#notification-area {
+        top: 100%;
+        right: 0;
+        background-color: #ffffff;
+    }
+}
+
+.sb-sidenav {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    flex-wrap: nowrap;
+    color: $gray-100;
+    background-color: $gray-900;
+
+    .sb-sidenav-menu {
+        flex-grow: 1;
+
+        .nav {
+            flex-direction: column;
+            flex-wrap: nowrap;
+
+            .nav-link {
+                display: flex;
+                align-items: center;
+                padding-top: 0.75rem;
+                padding-bottom: 0.75rem;
+                position: relative;
+                color: $gray-100;
+
+                &:hover,
+                &:active {
+                    background-color: $gray-700;
+                }
+            }
+        }
+    }
+
+    .sb-sidenav-footer {
+        flex-shrink: 0;
+    }
+}
+
+// Large devices (desktops, 992px and up) - @media (min-width: 992px) { ... }
+@include media-breakpoint-up(lg) {
+
+    #layoutSidenav {
+        #layoutSidenav_nav {
+            transform: translateX(0);
+        }
+
+        #layoutSidenav_content {
+            margin-left: 0;
+            transition: margin 0.15s ease-in-out;
+        }
+
+        &.sb-sidenav-toggled {
+            #layoutSidenav_nav {
+                transform: translateX(-280px);
+            }
+
+            #layoutSidenav_content {
+                margin-left: -280px;
+
+                &:before {
+                    display: none;
+                }
+            }
+        }
+    }
+}
