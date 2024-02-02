@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import './App.scss';
 import { Layout } from './components/Layout';
 
-const App: React.FC = () => {
+ const App: React.FC = () => {
   return (
     <BrowserRouter>
       <Routes>
