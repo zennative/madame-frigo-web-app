@@ -12,11 +12,11 @@ export const Frigo: FC = () => {
     useEffect(() => {
         (async () => {
             try {
-                const { data } = await axios.get('/frigo');
+                const { data } = await axios.get('/api/frigo');
                 setFrigos(data);
                 console.log('response', data);
             } catch (error) {
-                console.log('error', error);
+                console.error('error', error);
                 setError(error);
             }
         })();

@@ -4,8 +4,7 @@ import { Link } from "react-router-dom";
 export const Home: FC = () => {
 
     return (
-        <>
-            <div className="container-fluid px-4">
+        <div className="container-fluid px-4">
                 <h1 className="mt-4">Home</h1>
                 <ol className="breadcrumb mb-4">
                     <li className="breadcrumb-item"><Link to="/">Home</Link></li>
@@ -18,6 +17,5 @@ export const Home: FC = () => {
                     </div>
                 </div>
             </div>
-        </>
     );
 }
